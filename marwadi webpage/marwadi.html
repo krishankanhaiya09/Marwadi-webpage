@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Marwadi University - Official</title>
+  <meta name="description" content="Marwadi University — Excellence in education, research, and innovation." />
+  <style>
+    /* --------------------------
+       Basic Reset & Typography
+       -------------------------- */
+    :root{
+      --primary:#0b63d6;
+      --accent:#0ea5a4;
+      --muted:#6b7280;
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:#111827;
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding-bottom:40px;
+    }
+    a{color:var(--primary); text-decoration:none}
+    img{max-width:100%;display:block;height:auto}
+
+    /* --------------------------
+       Container & Utilities
+       -------------------------- */
+    .container{
+      width:calc(100% - 32px);
+      max-width:var(--maxw);
+      margin:0 auto;
+    }
+    .grid{display:grid;gap:20px}
+    .btn{
+      display:inline-block;
+      background:var(--primary);
+      color:#fff;
+      padding:10px 18px;
+      border-radius:8px;
+      font-weight:600;
+      transition:transform .15s ease, box-shadow .15s;
+    }
+    .btn:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(11,99,214,.15)}
+    .shadow{box-shadow:0 6px 18px rgba(17,24,39,.06);}
+
+    /* --------------------------
+       Header / Nav
+       -------------------------- */
+    header{background:#fff; border-bottom:1px solid #e6edf8; position:sticky; top:0; z-index:50}
+    .topbar{display:flex; align-items:center; justify-content:space-between; padding:14px 16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand .logo{
+      width:46px;height:46px;border-radius:8px;background:linear-gradient(135deg,var(--primary),#1f9bf0);
+      display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;
+      box-shadow:0 6px 16px rgba(11,99,214,.14);
+    }
+    nav{display:flex; gap:12px; align-items:center}
+    nav a{padding:8px 10px;border-radius:8px;color:var(--muted); font-weight:600}
+    nav a:hover{background:rgba(11,99,214,.06); color:var(--primary)}
+    .cta{margin-left:8px}
+
+    /* Mobile nav */
+    .hamburger{display:none; background:transparent;border:0;font-size:22px}
+    .mobile-nav{display:none; padding:12px; background:#fff; border-top:1px solid #eef2ff}
+
+    /* --------------------------
+       Hero
+       -------------------------- */
+    .hero{
+      padding:48px 0 28px;
+    }
+    .hero-inner{
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:32px;
+      align-items:center;
+    }
+    .hero-card{
+      background:linear-gradient(180deg,#fff, #fbfdff);
+      padding:28px;border-radius:14px;box-shadow:0 10px 30px rgba(17,24,39,.06);
+    }
+    .kicker{display:inline-block;background:rgba(14,165,164,.1);color:var(--accent);padding:6px 10px;border-radius:999px;font-weight:600;margin-bottom:12px}
+    h1{font-size:28px;margin-bottom:12px}
+    p.lead{color:var(--muted);margin-bottom:16px}
+
+    .stats{display:flex;gap:18px;margin-top:8px}
+    .stat{background:#f8fafc;padding:12px;border-radius:10px;text-align:center;min-width:100px}
+    .stat .num{font-weight:700;font-size:18px;color:#0f172a}
+
+    /* --------------------------
+       Departments / Cards
+       -------------------------- */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr); gap:18px}
+    .card{background:var(--card);padding:18px;border-radius:12px;overflow:hidden}
+    .card h4{margin:8px 0 6px}
+    .card p{color:var(--muted);font-size:14px}
+
+    /* --------------------------
+       Admissions / Events
+       -------------------------- */
+    .two-col{display:grid;grid-template-columns:1fr 360px; gap:24px}
+    .event{display:flex; gap:12px; align-items:flex-start; padding:12px; border-radius:10px; background:#fff; border:1px solid #eef2ff}
+    .event .date{min-width:64px;background:var(--primary);color:#fff;padding:8px;border-radius:8px;text-align:center}
+
+    /* --------------------------
+       Contact Form
+       -------------------------- */
+    form.contact{background:#fff;padding:18px;border-radius:12px;box-shadow:0 8px 20px rgba(2,6,23,.04)}
+    label{display:block;margin-bottom:6px;font-weight:600;font-size:14px}
+    input[type="text"],input[type="email"],textarea,select{
+      width:100%;padding:10px;border-radius:8px;border:1px solid #e6edf8;background:#fbfdff;
+      margin-bottom:12px;font-size:14px;
+    }
+    textarea{min-height:120px; resize:vertical}
+    .muted{color:var(--muted);font-size:13px}
+
+    /* --------------------------
+       Footer
+       -------------------------- */
+    footer{margin-top:40px;background:#0b1220;color:#e6f0ff;padding:28px 0;border-top:4px solid rgba(255,255,255,.03)}
+    .footer-grid{display:grid;grid-template-columns:1fr 220px 220px; gap:18px}
+    .footer a{color:#dbeafe}
+
+    /* --------------------------
+       Responsive
+       -------------------------- */
+    @media (max-width:1000px){
+      .hero-inner{grid-template-columns:1fr 360px}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .two-col{grid-template-columns:1fr}
+    }
+    @media (max-width:720px){
+      .hero-inner{grid-template-columns:1fr}
+      nav{display:none}
+      .hamburger{display:inline-block}
+      .cards{grid-template-columns:1fr}
+      .topbar{padding:12px}
+      .hero{padding:28px 0}
+      .brand .logo{width:44px;height:44px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <div class="logo">MU</div>
+        <div>
+          <div style="font-weight:800; font-size:16px; color:var(--primary)">Marwadi University</div>
+          <div style="font-size:12px;color:var(--muted)">Knowledge • Innovation • Service</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+
+        <!-- Dropdown (pure CSS: hover on desktop) -->
+        <div style="position:relative">
+          <a href="#academics" style="display:flex;align-items:center;gap:6px">
+            Academics
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="opacity:.9">
+              <path d="M6 9l6 6 6-6" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <!-- dropdown box -->
+          <div style="position:absolute; right:0; top:38px; background:#fff; border-radius:10px; box-shadow:0 10px 30px rgba(2,6,23,.06); padding:10px; min-width:220px; display:none"
+               class="dropdown">
+            <a href="#departments" style="display:block;padding:8px;border-radius:8px;color:var(--muted)">Departments</a>
+            <a href="#research" style="display:block;padding:8px;border-radius:8px;color:var(--muted)">Research</a>
+            <a href="#placements" style="display:block;padding:8px;border-radius:8px;color:var(--muted)">Placements</a>
+          </div>
+        </div>
+
+        <a href="#admissions">Admissions</a>
+        <a href="#contact">Contact</a>
+        <a class="btn cta" href="#apply">Apply Now</a>
+      </nav>
+
+      <!-- Mobile hamburger -->
+      <button class="hamburger" aria-expanded="false" aria-controls="mobileMenu" title="Open menu">
+        ☰
+      </button>
+    </div>
+
+    <!-- Mobile navigation -->
+    <div id="mobileMenu" class="mobile-nav container" style="display:none">
+      <a href="#home" style="display:block;padding:12px 0;border-bottom:1px solid #f1f5f9">Home</a>
+      <a href="#about" style="display:block;padding:12px 0;border-bottom:1px solid #f1f5f9">About</a>
+      <details style="padding:8px 0">
+        <summary style="cursor:pointer;padding:6px 0;font-weight:700">Academics</summary>
+        <div style="padding-left:12px">
+          <a href="#departments" style="display:block;padding:8px 0">Departments</a>
+          <a href="#research" style="display:block;padding:8px 0">Research</a>
+        </div>
+      </details>
+      <a href="#admissions" style="display:block;padding:12px 0;border-top:1px solid #f1f5f9">Admissions</a>
+      <a href="#contact" style="display:block;padding:12px 0">Contact</a>
+      <a class="btn" href="#apply" style="display:inline-block;margin-top:12px">Apply Now</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="container hero" id="home">
+    <div class="hero-inner">
+      <!-- Left: Intro -->
+      <section class="hero-card">
+        <span class="kicker">Welcome to Marwadi University</span>
+        <h1>Transforming learners into global leaders through excellence in education & research.</h1>
+        <p class="lead">Marwadi University offers a spectrum of undergraduate, postgraduate and doctoral programs with industry-aligned curriculum and strong placement support.</p>
+
+        <div style="display:flex;gap:12px;align-items:center;margin-top:12px">
+          <a class="btn" href="#admissions">Explore Admissions</a>
+          <a href="#departments" style="padding:10px 14px;border-radius:8px;border:1px solid #e6edf8;color:var(--muted)">View Departments</a>
+        </div>
+
+        <div class="stats" aria-hidden="true" style="margin-top:18px">
+          <div class="stat">
+            <div class="num">10K+</div>
+            <div class="muted" style="font-size:13px">Students</div>
+          </div>
+          <div class="stat">
+            <div class="num">200+</div>
+            <div class="muted" style="font-size:13px">Faculty</div>
+          </div>
+          <div class="stat">
+            <div class="num">500+</div>
+            <div class="muted" style="font-size:13px">Placements</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Quick info / image -->
+      <aside style="display:flex;flex-direction:column;gap:14px">
+        <div class="shadow" style="border-radius:12px;overflow:hidden">
+          <img src="https://via.placeholder.com/420x260.png?text=Campus+Image" alt="Campus image">
+        </div>
+
+        <div class="shadow" style="padding:12px;border-radius:12px;background:#fff">
+          <strong>Apply for 2026 Intake</strong>
+          <div class="muted" style="font-size:13px;margin-top:6px">Limited seats for scholarships. Last date: <strong>31 Jan 2026</strong></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ABOUT -->
+  <section class="container" id="about" style="margin-top:26px">
+    <div class="grid" style="grid-template-columns: 1fr 360px; gap:22px; align-items:start">
+      <div class="card">
+        <h3>About Marwadi University</h3>
+        <p class="muted" style="margin-top:8px">
+          Established with a vision to provide value-based education, Marwadi University focuses on holistic development of students — combining academics, research, sports and entrepreneurship.
+        </p>
+        <p style="margin-top:12px">
+          <strong>Key strengths:</strong>
+        </p>
+        <ul style="margin-top:8px; color:var(--muted);">
+          <li>Industry-aligned programs and strong placement network</li>
+          <li>State-of-the-art labs and research centers</li>
+          <li>Active incubation & entrepreneurship support</li>
+        </ul>
+      </div>
+
+      <aside class="card">
+        <h4>Quick Links</h4>
+        <ul style="margin-top:10px;color:var(--muted);">
+          <li><a href="#departments">All Departments</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#placements">Placements</a></li>
+          <li><a href="#research">Research</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- DEPARTMENTS -->
+  <section class="container" id="departments" style="margin-top:26px">
+    <h3 style="margin-bottom:14px">Departments & Schools</h3>
+    <div class="cards">
+      <div class="card">
+        <img src="https://via.placeholder.com/600x260.png?text=Engineering" alt="">
+        <h4>School of Engineering</h4>
+        <p>Undergraduate & postgraduate programs in CSE, Mechanical, Civil, Electrical, and more.</p>
+      </div>
+
+      <div class="card">
+        <img src="https://via.placeholder.com/600x260.png?text=Business" alt="">
+        <h4>School of Business</h4>
+        <p>MBA, BBA and executive programs with emphasis on industry projects and internships.</p>
+      </div>
+
+      <div class="card">
+        <img src="https://via.placeholder.com/600x260.png?text=Sciences" alt="">
+        <h4>School of Sciences & Humanities</h4>
+        <p>Programs in basic sciences, applied sciences, mathematics, and communication skills.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMISSIONS & EVENTS -->
+  <section class="container" style="margin-top:26px">
+    <div class="two-col">
+      <div>
+        <h3>Admissions</h3>
+        <p class="muted">Undergraduate, Postgraduate & PhD admissions open. Scholarships available for meritorious students.</p>
+
+        <div style="margin-top:12px" class="card">
+          <h4>How to Apply</h4>
+          <ol style="margin-top:8px;color:var(--muted)">
+            <li>Visit the online application portal and register.</li>
+            <li>Upload mark sheets, ID & passport photo.</li>
+            <li>Pay application fees and submit.</li>
+            <li>Await selection/merit list and confirm admission.</li>
+          </ol>
+        </div>
+      </div>
+
+      <aside>
+        <h4>Upcoming Events</h4>
+
+        <div style="margin-top:10px">
+          <div class="event">
+            <div class="date">
+              <div style="font-weight:800;font-size:16px">15</div>
+              <div style="font-size:12px">Dec</div>
+            </div>
+            <div>
+              <strong>Annual TechFest 2025</strong>
+              <div class="muted" style="font-size:13px;margin-top:6px">Workshops, hackathons & industry talks. Registration open.</div>
+            </div>
+          </div>
+
+          <div class="event" style="margin-top:10px">
+            <div class="date" style="background:var(--accent)">
+              <div style="font-weight:800;font-size:16px">06</div>
+              <div style="font-size:12px">Jan</div>
+            </div>
+            <div>
+              <strong>Placement Drive — Spring 2026</strong>
+              <div class="muted" style="font-size:13px;margin-top:6px">Top companies visiting campus for internships & placements.</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="container" id="contact" style="margin-top:26px">
+    <h3>Contact & Enquiry</h3>
+    <div style="margin-top:12px" class="grid" >
+      <div class="card">
+        <h4>Get in touch</h4>
+        <p class="muted" style="margin-top:8px">Have questions about admissions, programs or campus life? Send us a message and our team will respond within 2 business days.</p>
+
+        <div style="display:flex;gap:12px;margin-top:14px">
+          <div style="flex:1">
+            <strong>Phone</strong>
+            <div class="muted">+91 12345 67890</div>
+          </div>
+          <div style="flex:1">
+            <strong>Email</strong>
+            <div class="muted">admissions@marwadiuniversity.edu.in</div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact" onsubmit="event.preventDefault(); alert('Thanks! Your enquiry has been received.');">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" placeholder="Your full name" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+        <label for="program">Program of interest</label>
+        <select id="program" name="program" required>
+          <option value="">Select program</option>
+          <option>B.Tech (CSE)</option>
+          <option>MBA</option>
+          <option>PhD</option>
+          <option>B.Sc / M.Sc</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Write your query..." required></textarea>
+
+        <div style="display:flex;gap:10px;align-items:center;justify-content:space-between">
+          <div class="muted" style="font-size:13px">We will not share your details.</div>
+          <button class="btn" type="submit">Send Enquiry</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div style="font-weight:800; color:#fff; font-size:18px">Marwadi University</div>
+        <div class="muted" style="margin-top:8px">A place where knowledge meets real-world impact. Address: Mehsana, Gujarat, India.</div>
+        <div style="margin-top:12px">
+          <a href="#" style="margin-right:10px">Facebook</a>
+          <a href="#" style="margin-right:10px">Twitter</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="color:#fff">Quick Links</h4>
+        <ul style="margin-top:10px;color:var(--muted)">
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#departments">Departments</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 style="color:#fff">Legal</h4>
+        <ul style="margin-top:10px;color:var(--muted)">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Accreditations</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:18px;color:#dbeafe;font-size:13px">© 2025 Marwadi University. All rights reserved.</div>
+  </footer>
+
+  <!-- Small script: mobile menu & desktop dropdown -->
+  <script>
+    // Mobile menu toggle
+    const ham = document.querySelector('.hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    ham && ham.addEventListener('click', () => {
+      const shown = mobileMenu.style.display === 'block';
+      mobileMenu.style.display = shown ? 'none' : 'block';
+      ham.setAttribute('aria-expanded', !shown);
+    });
+
+    // Desktop dropdown: show on hover for wider screens
+    const dropdownParent = document.querySelector('header nav div[style*="position:relative"]');
+    const dropdown = dropdownParent && dropdownParent.querySelector('.dropdown');
+    if (dropdownParent && dropdown) {
+      dropdownParent.addEventListener('mouseenter', ()=> {
+        if (window.innerWidth > 720) dropdown.style.display = 'block';
+      });
+      dropdownParent.addEventListener('mouseleave', ()=> {
+        if (window.innerWidth > 720) dropdown.style.display = 'none';
+      });
+      // ensure hidden on resize to mobile
+      window.addEventListener('resize', ()=> {
+        if (window.innerWidth <= 720) dropdown.style.display = 'none';
+      });
+    }
+  </script>
+
+</body>
+</html>
